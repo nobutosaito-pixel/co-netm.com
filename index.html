@@ -27,8 +27,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=20261121">
+<link rel="stylesheet" href="assets/css/style.css?v=20261122">
 <script>document.documentElement.classList.add("js");</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5MFXME04KK"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-5MFXME04KK');
+</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -195,7 +202,7 @@
     <p class="eyebrow"><span class="en">CONTACT</span></p><p class="sec-label">お問い合わせ</p>
     <h2 class="sec-h reveal">ご相談はこちらから</h2>
     <p class="sec-body">紹介を受けた方、紹介を考えている方のご相談を受け付けています。ご紹介者がいれば、お問合せ内容にお名前を添えてください。内容を確かめ、斎藤から直接ご連絡します。</p>
-    <div class="contact-action"><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSdI1cyn61sJygUriNGsSQU5J9pqC3pLkcE3hhdUcl3Nu9h1kA/viewform" target="_blank" rel="noopener">問い合わせフォームを開く</a></div>
+    <div class="contact-action"><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSdI1cyn61sJygUriNGsSQU5J9pqC3pLkcE3hhdUcl3Nu9h1kA/viewform" target="_blank" rel="noopener" data-cta="contact">問い合わせフォームを開く</a></div>
     <p class="contact-note">Googleフォームが別のタブで開きます。</p>
   </div>
 </section>
@@ -212,6 +219,13 @@
 <script>
 (function () {
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  document.querySelectorAll('a[href*="docs.google.com/forms"]').forEach(function (a) {
+    a.addEventListener("click", function () {
+      if (typeof gtag !== "function") return;
+      gtag("event", "generate_lead", { cta: a.getAttribute("data-cta") || "form" });
+    });
+  });
 
   document.querySelectorAll(".arrow").forEach(function (b) {
     b.addEventListener("click", function () {
