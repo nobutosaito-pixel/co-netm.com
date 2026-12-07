@@ -97,6 +97,7 @@ gtag('config', 'G-5MFXME04KK');
   ]
 }
 </script>
+<link rel="stylesheet" href="/assets/css/column.css?v=20261207c">
 </head>
 <body class="design-a1">
 <header class="site-header">
@@ -105,10 +106,14 @@ gtag('config', 'G-5MFXME04KK');
       <img class="logo-img" src="assets/img/logo-horizontal.svg" width="303" height="40" alt="Co-Net management コネットマネジメント">
     </a>
     <nav class="gnav" aria-label="ページ内">
-      <a href="#cases">事例</a><a href="#approach">進め方</a><a href="#position">立ち位置</a><a href="#engagement">関わり方</a><a href="#profile">代表</a><a href="#company">会社概要</a>
+      <a href="#cases">事例</a><a href="#approach">進め方</a><a href="#position">立ち位置</a><a href="#engagement">関わり方</a><a href="#profile">代表</a><a href="#company">会社概要</a><a href="/column/" data-nav="header_column" data-nav-loc="header">コラム</a>
     </nav>
     <a class="btn btn-sm" href="#contact">相談する</a>
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="sp-menu" aria-label="メニューを開く"><span class="nav-bars" aria-hidden="true"></span></button>
   </div>
+  <nav class="sp-menu" id="sp-menu" aria-label="メニュー">
+    <div class="wrap sp-menu-inner"><a href="#cases">事例</a><a href="#approach">進め方</a><a href="#position">立ち位置</a><a href="#engagement">関わり方</a><a href="#profile">代表</a><a href="#company">会社概要</a><a href="/column/" data-nav="menu_column" data-nav-loc="menu">コラム</a></div>
+  </nav>
 </header>
 <main id="top">
 <section class="fv">
@@ -140,6 +145,17 @@ gtag('config', 'G-5MFXME04KK');
     <div class="cases-btns"><button type="button" class="arrow" data-dir="-1" aria-label="前の事例">&#8592;</button><button type="button" class="arrow" data-dir="1" aria-label="次の事例">&#8594;</button></div>
   </div>
 </section>
+<!-- column-section:start -->
+<section class="sec column" id="column">
+  <div class="wrap">
+    <p class="eyebrow"><span class="en">COLUMN</span></p><h2 class="sec-h reveal">コラム</h2>
+    <ul class="col-list reveal">
+      <li><article class="col-card"><h3 class="col-card-t"><a href="/column/rollup-vc/" data-nav="top_column_card" data-nav-loc="top_section"><span class="ib">ロールアップと資金調達</span>　<span class="ib">次の出資の株価が、売り手に渡す株の値段になりうる</span></a></h3><p class="col-card-b">VCから集めたお金は、買収の代金になっているのか。AnyMind Groupの上場申請資料を追うと、売り手に渡した株がVCの回と同じ払込価額だったことが分かります。次の出資の前に投資契約で確かめたい点をまとめました。</p><p class="col-card-more"><span>読む</span></p></article></li>
+    </ul>
+    <p class="col-all"><a href="/column/" data-nav="top_column_list" data-nav-loc="top_section">コラム一覧へ</a></p>
+  </div>
+</section>
+<!-- column-section:end -->
 <section class="sec approach" id="approach">
   <div class="wrap">
     <p class="eyebrow"><span class="en">APPROACH</span></p><p class="sec-label">戦略の進め方</p>
@@ -339,5 +355,6 @@ gtag('config', 'G-5MFXME04KK');
 })();
 
 </script>
+<script src="/assets/js/nav.js" defer></script>
 </body>
 </html>
