@@ -39,7 +39,8 @@
 .crumbs li[aria-current="page"] span{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 /* ---- トップのコラム欄・コラム一覧のカード ---- */
 .col-list{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:24px;margin-top:40px}
-.col-list-page{grid-template-columns:1fr;margin-top:32px}
+.col-list-page{margin-top:32px}
+.col-card-t .ib,.art-h1 .ib{max-width:100%}
 .col-card{position:relative;height:100%;background:#fff;border:1px solid var(--line);border-top:4px solid var(--dark);padding:32px 32px 28px;display:flex;flex-direction:column;transition:border-color .2s,box-shadow .2s}
 .col-card:hover{border-color:var(--accent);border-top-color:var(--accent);box-shadow:0 10px 24px -14px rgba(31,61,43,.35)}
 .col-card-t{font-size:clamp(18px,1.9vw,22px);font-weight:700;line-height:1.6;color:var(--heading);word-break:auto-phrase}
@@ -82,9 +83,13 @@
 /* CTA */
 .art-cta{margin-top:72px;padding:36px 32px 32px;background:var(--bg-sub);border-top:4px solid var(--dark)}
 .art-cta-t{color:var(--ink);line-height:1.95}
+.art-cta-t + .art-cta-t{margin-top:1.1em}
 .art-cta .contact-action{margin-top:28px}
 .art-cta .contact-note{margin-top:12px}
-/* 戻り導線 */
+/* ほかのコラム・戻り導線 */
+.art-others{margin-top:72px;padding-top:40px;border-top:1px solid var(--line)}
+.art-others-h{font-size:18px;font-weight:700;color:var(--heading)}
+.art-others .col-list{margin-top:20px}
 .art-about{margin-top:72px;padding-top:40px;border-top:1px solid var(--line)}
 .art-about-h{font-size:18px;font-weight:700;color:var(--heading)}
 .about-list{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}
@@ -107,6 +112,52 @@
   .art-table.has-total tr.total th{background:var(--accent-tint)}
   .art-cta{padding:28px 20px 24px;margin-top:56px}
   .art-cta .btn{width:100%;justify-content:center;text-align:center}
-  .art-about{margin-top:56px;padding-top:32px}
+  .art-others,.art-about{margin-top:56px;padding-top:32px}
   .about-list{grid-template-columns:1fr;gap:12px}
+}
+/* ---- 連載（売上100億円を超える経営者の7つの条件） ---- */
+.art-body .art-list{margin-top:1.3em;padding-left:1.4em;list-style:disc;line-height:1.95;color:var(--ink)}
+.art-body .art-list li{margin-top:.4em;padding-left:.2em;overflow-wrap:anywhere}
+.art-body a{color:var(--accent);text-underline-offset:3px}
+.series-label{margin-top:16px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:14px;line-height:1.6}
+.series-n{display:inline-block;padding:3px 12px;background:var(--dark);color:#fff;font-weight:700;letter-spacing:.06em}
+.series-name{color:var(--ink-2)}
+.series-jump{color:var(--ink-2);text-underline-offset:3px;margin-left:auto}
+.series-jump:hover{color:var(--accent)}
+.series-label + .art-h1{margin-top:14px}
+.series-nav{margin-top:72px;padding:32px 32px 28px;border:1px solid var(--line);border-top:4px solid var(--accent);background:#fff;scroll-margin-top:96px}
+.series-nav-tag{font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--accent)}
+.series-nav-h{margin-top:6px;font-size:clamp(18px,2.2vw,22px);font-weight:700;line-height:1.6;color:var(--heading)}
+.series-nav-now{margin-top:6px;font-size:14px;color:var(--ink-2)}
+.series-toc{list-style:none;margin-top:20px;border-top:1px solid var(--line)}
+.series-toc li{border-bottom:1px solid var(--line)}
+.series-toc a,.series-toc li.is-current{display:flex;gap:16px;align-items:baseline;padding:14px 8px;text-decoration:none;color:var(--ink)}
+.series-toc a:hover{background:var(--bg-sub)}
+.series-toc li.is-current{background:var(--accent-tint)}
+.st-n{flex:none;font-weight:700;font-size:14px;color:var(--accent);min-width:3.2em}
+.st-t{font-size:15px;line-height:1.7;font-weight:500}
+.st-now{display:block;margin-top:2px;font-size:12.5px;font-weight:700;color:var(--accent)}
+.series-toc a .st-t{color:var(--heading)}
+.series-pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+.series-pager a{display:flex;flex-direction:column;gap:4px;padding:16px 18px;border:1px solid var(--line);text-decoration:none;color:var(--ink);transition:border-color .2s}
+.series-pager a:hover{border-color:var(--accent)}
+.sp-next{grid-column:2;text-align:right;align-items:flex-end}
+.sp-prev{grid-column:1}
+.sp-dir{font-size:12.5px;font-weight:700;color:var(--accent);letter-spacing:.04em}
+.sp-t{font-size:15px;line-height:1.6;font-weight:700;color:var(--heading)}
+.col-card-tag{margin-bottom:10px;font-size:12.5px;font-weight:700;letter-spacing:.08em;color:var(--accent)}
+.col-li-wide{grid-column:1/-1}
+.col-card-parts{list-style:none;margin-top:18px;border-top:1px solid var(--line);position:relative;z-index:1}
+.col-card-parts li{border-bottom:1px solid var(--line)}
+.col-card-parts a{display:flex;gap:14px;align-items:baseline;padding:10px 4px;text-decoration:none;color:var(--ink);font-size:15px;line-height:1.7}
+.col-card-parts a:hover{color:var(--accent)}
+.cp-n{flex:none;font-weight:700;font-size:13.5px;color:var(--accent);min-width:3em}
+@media (max-width:640px){
+  .series-label{font-size:13px}
+  .series-jump{margin-left:0}
+  .series-nav{padding:24px 18px 22px;margin-top:56px}
+  .series-toc a,.series-toc li.is-current{gap:10px;padding:12px 4px}
+  .series-pager{grid-template-columns:1fr}
+  .sp-next,.sp-prev{grid-column:1;text-align:left;align-items:flex-start}
+  .sp-next{order:-1}
 }
